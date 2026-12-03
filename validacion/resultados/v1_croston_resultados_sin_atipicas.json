@@ -1,0 +1,1228 @@
+{
+ "atipicas_excluidas": true,
+ "escenarios": [
+  {
+   "politica": "agente",
+   "L": 30,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.8913089693631867,
+   "fill_rate_valor": 0.9016087947878988,
+   "tasa_quiebre": 0.41451292246520877,
+   "capital_promedio": 2673777.1172786886,
+   "dias_inventario": 129.89183485663116,
+   "pedidos": 14075,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9544454510159182,
+    "B": 0.9189944134078212,
+    "C": 0.7644364074743821
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.950754522096,
+    "B": 0.8087528154608482,
+    "C": 0.5528633668440013
+   },
+   "fill_rate_valor_historia_18m": 0.9231170545339972,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9435232500882615,
+     "stock_valor_promedio": 3117176.4299999997
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9357152722065284,
+     "stock_valor_promedio": 2992999.06532258
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8882730257370715,
+     "stock_valor_promedio": 2798386.903833335
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9080581368670704,
+     "stock_valor_promedio": 2896954.396935485
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.9059924913952758,
+     "stock_valor_promedio": 2667633.9898333354
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.9002772060668416,
+     "stock_valor_promedio": 2706769.051129033
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9300504151201979,
+     "stock_valor_promedio": 2624308.000483873
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.9171713621496248,
+     "stock_valor_promedio": 2466715.4674999993
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8704284306153175,
+     "stock_valor_promedio": 2249253.6308064484
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8513166771305373,
+     "stock_valor_promedio": 2209880.240166663
+    }
+   ]
+  },
+  {
+   "politica": "agente",
+   "L": 30,
+   "parametro": 0.5,
+   "fill_rate_unidades": 0.8382648023976713,
+   "fill_rate_valor": 0.8485513888833198,
+   "tasa_quiebre": 0.5742213386348575,
+   "capital_promedio": 1942921.2083606524,
+   "dias_inventario": 94.38692518719898,
+   "pedidos": 16164,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.8964669341270869,
+    "B": 0.8632836747361887,
+    "C": 0.7006630500301386
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9014138316519942,
+    "B": 0.7412435474246312,
+    "C": 0.48796071201879165
+   },
+   "fill_rate_valor_historia_18m": 0.8658181754154988,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.92578263554248,
+     "stock_valor_promedio": 2416403.5657142857
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9080103074655067,
+     "stock_valor_promedio": 2281364.337741935
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8479236061306289,
+     "stock_valor_promedio": 2089820.1051666604
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.8733691754884604,
+     "stock_valor_promedio": 2166080.433225805
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.8320511159465714,
+     "stock_valor_promedio": 1947221.1018333298
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.8578138869255347,
+     "stock_valor_promedio": 1961467.5858064485
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.8961394291559277,
+     "stock_valor_promedio": 1856578.4748387034
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.847030020021977,
+     "stock_valor_promedio": 1713144.1151666627
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8104349985376516,
+     "stock_valor_promedio": 1537775.1399999962
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.7578716124945792,
+     "stock_valor_promedio": 1454275.149999997
+    }
+   ]
+  },
+  {
+   "politica": "agente",
+   "L": 30,
+   "parametro": 1.5,
+   "fill_rate_unidades": 0.9181511118200726,
+   "fill_rate_valor": 0.9287567493563393,
+   "tasa_quiebre": 0.3144466534128562,
+   "capital_promedio": 3464341.864262301,
+   "dias_inventario": 168.29739412896996,
+   "pedidos": 12508,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9781286398343471,
+    "B": 0.9463066418373681,
+    "C": 0.8057866184448463
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9738957975497943,
+    "B": 0.8484172147558088,
+    "C": 0.5987704869082083
+   },
+   "fill_rate_valor_historia_18m": 0.9508325369181456,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9489907092528292,
+     "stock_valor_promedio": 3805940.567500008
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9471048029972038,
+     "stock_valor_promedio": 3720949.078064527
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.9090790787819164,
+     "stock_valor_promedio": 3544468.6118333437
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9255182131472538,
+     "stock_valor_promedio": 3671721.930645167
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.9359530197886307,
+     "stock_valor_promedio": 3478418.139166674
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.923930653796683,
+     "stock_valor_promedio": 3527021.4840322603
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9451445725523363,
+     "stock_valor_promedio": 3451814.26290323
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.944876932532458,
+     "stock_valor_promedio": 3307893.8111666674
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.9083417601866514,
+     "stock_valor_promedio": 3064126.7558064573
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.9087176435941585,
+     "stock_valor_promedio": 3060321.528833337
+    }
+   ]
+  },
+  {
+   "politica": "agente",
+   "L": 15,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.9067104714114148,
+   "fill_rate_valor": 0.9136578769646794,
+   "tasa_quiebre": 0.4344396976667762,
+   "capital_promedio": 2260702.8513906244,
+   "dias_inventario": 110.7123841225096,
+   "pedidos": 13774,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9505629610456839,
+    "B": 0.9123215394165115,
+    "C": 0.7614225437010247
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.958085875687413,
+    "B": 0.8356663841602054,
+    "C": 0.5976626229198748
+   },
+   "fill_rate_valor_historia_18m": 0.9360831066732014,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9560427806569695,
+     "stock_valor_promedio": 2621765.6644642884
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9404082388768432,
+     "stock_valor_promedio": 2455057.1967741903
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8959662625389131,
+     "stock_valor_promedio": 2367831.973333334
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9221798381313171,
+     "stock_valor_promedio": 2338891.277096776
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.8766136840768775,
+     "stock_valor_promedio": 2243424.6696666647
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.9152764892286075,
+     "stock_valor_promedio": 2255443.1195161287
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9359739794072833,
+     "stock_valor_promedio": 2167915.479354837
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.916786028259289,
+     "stock_valor_promedio": 2051380.1091666657
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8895213222707029,
+     "stock_valor_promedio": 1955600.4546774179
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8936056516855615,
+     "stock_valor_promedio": 1873172.4838333316
+    }
+   ]
+  },
+  {
+   "politica": "agente",
+   "L": 45,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.896063965671635,
+   "fill_rate_valor": 0.9059084812583802,
+   "tasa_quiebre": 0.36163836163836166,
+   "capital_promedio": 3294858.5684827655,
+   "dias_inventario": 157.7393425457468,
+   "pedidos": 13641,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9527866012128212,
+    "B": 0.9188626907073509,
+    "C": 0.7601283594063377
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9531010759820882,
+    "B": 0.8209699268911352,
+    "C": 0.5649561084359149
+   },
+   "fill_rate_valor_historia_18m": 0.9262043450241824,
+   "por_mes": [
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9362715261022269,
+     "stock_valor_promedio": 3844393.3800000125
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8970951708528704,
+     "stock_valor_promedio": 3558612.233500013
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9017807820766174,
+     "stock_valor_promedio": 3479696.4450000064
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.9127558454240529,
+     "stock_valor_promedio": 3367878.6598333367
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.8958982981632267,
+     "stock_valor_promedio": 3267794.1267741974
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9317919690462215,
+     "stock_valor_promedio": 3203898.247419356
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.9353884916105618,
+     "stock_valor_promedio": 3060515.6805000054
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8744321113084744,
+     "stock_valor_promedio": 2788587.970322586
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8645199846862662,
+     "stock_valor_promedio": 2665102.5191666684
+    }
+   ]
+  },
+  {
+   "politica": "reponer_mes",
+   "L": 30,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.8006045786466857,
+   "fill_rate_valor": 0.8069788257043486,
+   "tasa_quiebre": 0.588469184890656,
+   "capital_promedio": 1404500.6786557343,
+   "dias_inventario": 68.23050770725928,
+   "pedidos": 27870,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.8462533971787239,
+    "B": 0.8128491620111732,
+    "C": 0.6272453285111513
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.8628889732810279,
+    "B": 0.6830808631716397,
+    "C": 0.44594381247040626
+   },
+   "fill_rate_valor_historia_18m": 0.8331190780352622,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.866830358319202,
+     "stock_valor_promedio": 1452618.9974999966
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.8386302978056783,
+     "stock_valor_promedio": 1453892.7041935439
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.7716112157089517,
+     "stock_valor_promedio": 1416737.3544999952
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.8100014507096629,
+     "stock_valor_promedio": 1533218.1724193497
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.756835355942927,
+     "stock_valor_promedio": 1421319.1071666633
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.8160044923368794,
+     "stock_valor_promedio": 1510713.7180645145
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.8367765509456001,
+     "stock_valor_promedio": 1460474.085161288
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.825809397095517,
+     "stock_valor_promedio": 1380718.038166664
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8055267817983442,
+     "stock_valor_promedio": 1233747.067903222
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.7606844485415888,
+     "stock_valor_promedio": 1178455.3488333302
+    }
+   ]
+  },
+  {
+   "politica": "reponer_mes",
+   "L": 30,
+   "parametro": 1.5,
+   "fill_rate_unidades": 0.925865955255081,
+   "fill_rate_valor": 0.935051747612062,
+   "tasa_quiebre": 0.31875414181577205,
+   "capital_promedio": 3409301.147590172,
+   "dias_inventario": 165.62352141378895,
+   "pedidos": 28080,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9717872395496312,
+    "B": 0.9422718808193669,
+    "C": 0.8132610006027727
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9702807483521001,
+    "B": 0.8750453267769654,
+    "C": 0.6722419834192056
+   },
+   "fill_rate_valor_historia_18m": 0.9480556051961652,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9254343924990801,
+     "stock_valor_promedio": 2370172.6260714335
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9327763253352827,
+     "stock_valor_promedio": 2595864.3132258104
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8814948850985602,
+     "stock_valor_promedio": 2761484.0055000084
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9068296578062235,
+     "stock_valor_promedio": 3184499.1959677506
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.9310870359564841,
+     "stock_valor_promedio": 3247295.1555000124
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.944915457142404,
+     "stock_valor_promedio": 3599880.792258073
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9586018145790813,
+     "stock_valor_promedio": 3839407.64580646
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.9633605145336062,
+     "stock_valor_promedio": 4013413.824500006
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.9421391740136371,
+     "stock_valor_promedio": 4098790.6351613
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.9410555135279779,
+     "stock_valor_promedio": 4384293.90683334
+    }
+   ]
+  },
+  {
+   "politica": "rs_ingenuo",
+   "L": 30,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.7074558346472416,
+   "fill_rate_valor": 0.7086363158727617,
+   "tasa_quiebre": 0.7763419483101391,
+   "capital_promedio": 1319104.075967211,
+   "dias_inventario": 64.08194897285567,
+   "pedidos": 12310,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.6905655493723308,
+    "B": 0.7326194909993793,
+    "C": 0.6635322483423749
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.7324217974567223,
+    "B": 0.6694933154067308,
+    "C": 0.5285137689195767
+   },
+   "fill_rate_valor_historia_18m": 0.7026546339055936,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.8383510723915932,
+     "stock_valor_promedio": 1687223.7382142812
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.7841174319365752,
+     "stock_valor_promedio": 1520895.6175806432
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.6522547881256702,
+     "stock_valor_promedio": 1360334.735166666
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.7658463929880323,
+     "stock_valor_promedio": 1474785.9311290295
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.5793822281092096,
+     "stock_valor_promedio": 1255861.303166666
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.7924997619952474,
+     "stock_valor_promedio": 1396167.4156451614
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.6743174935856227,
+     "stock_valor_promedio": 1218518.4785483852
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.7076468091797985,
+     "stock_valor_promedio": 1228450.9794999969
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.6802945403644675,
+     "stock_valor_promedio": 1041550.8882258028
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.6462313827131629,
+     "stock_valor_promedio": 994997.99833333
+    }
+   ]
+  },
+  {
+   "politica": "rs_ingenuo",
+   "L": 30,
+   "parametro": 1.5,
+   "fill_rate_unidades": 0.8961246620174301,
+   "fill_rate_valor": 0.8940838043397233,
+   "tasa_quiebre": 0.5364479787939033,
+   "capital_promedio": 2633204.417409843,
+   "dias_inventario": 127.92081700439691,
+   "pedidos": 11175,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.906690824382037,
+    "B": 0.8971135940409684,
+    "C": 0.8096443640747438
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9198470646166674,
+    "B": 0.8478845960860885,
+    "C": 0.706418043318869
+   },
+   "fill_rate_valor_historia_18m": 0.8953595511460511,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9149566296725485,
+     "stock_valor_promedio": 2966473.89392858
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9183781409337431,
+     "stock_valor_promedio": 2846365.804032268
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8478714255275984,
+     "stock_valor_promedio": 2606297.0011666706
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.8802891600502857,
+     "stock_valor_promedio": 2833289.9003225877
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.846402448777857,
+     "stock_valor_promedio": 2582176.616666675
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.9230365150121921,
+     "stock_valor_promedio": 2699561.1617741967
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9316876447553832,
+     "stock_valor_promedio": 2583665.1464516195
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.8969651820338513,
+     "stock_valor_promedio": 2506263.227333343
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8890592319291654,
+     "stock_valor_promedio": 2344767.0980645246
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.888878406094885,
+     "stock_valor_promedio": 2347097.06516667
+    }
+   ]
+  },
+  {
+   "politica": "rs_ingenuo",
+   "L": 30,
+   "parametro": 2.0,
+   "fill_rate_unidades": 0.9468740222660176,
+   "fill_rate_valor": 0.9451670575484031,
+   "tasa_quiebre": 0.3277004638833665,
+   "capital_promedio": 4107912.964737714,
+   "dias_inventario": 199.56201621030988,
+   "pedidos": 10187,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9650575902678918,
+    "B": 0.9445996275605214,
+    "C": 0.8778782399035564
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9655291830290287,
+    "B": 0.9084169413424286,
+    "C": 0.797306631123334
+   },
+   "fill_rate_valor_historia_18m": 0.9484355451054992,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9437342266606484,
+     "stock_valor_promedio": 4284724.332142872
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9526855660943745,
+     "stock_valor_promedio": 4247582.898548395
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.9101294735660816,
+     "stock_valor_promedio": 4010880.9505000045
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.925061116703801,
+     "stock_valor_promedio": 4281940.016935494
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.9375520284151914,
+     "stock_valor_promedio": 4061103.112666674
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.9602095363568017,
+     "stock_valor_promedio": 4196668.533870979
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9626845652941828,
+     "stock_valor_promedio": 4151931.462580656
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.955723884306865,
+     "stock_valor_promedio": 4061180.1551666777
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.9452279078437854,
+     "stock_valor_promedio": 3843410.5027419413
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.9481409968070252,
+     "stock_valor_promedio": 3922177.034833339
+    }
+   ]
+  },
+  {
+   "politica": "reponer_mes",
+   "L": 15,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.8694460210297806,
+   "fill_rate_valor": 0.8750653356949795,
+   "tasa_quiebre": 0.5008215576733487,
+   "capital_promedio": 1628720.600890622,
+   "dias_inventario": 79.76260156575968,
+   "pedidos": 28085,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9072084897114016,
+    "B": 0.8547486033519553,
+    "C": 0.6682338758288126
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9245259248420119,
+    "B": 0.7796376377024764,
+    "C": 0.5398941731923379
+   },
+   "fill_rate_valor_historia_18m": 0.8933030205342055,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.9238679908689134,
+     "stock_valor_promedio": 1660166.5292857108
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9051419980298199,
+     "stock_valor_promedio": 1664815.4451612872
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8273231483280603,
+     "stock_valor_promedio": 1660414.1669999964
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.8616073045923803,
+     "stock_valor_promedio": 1688396.8501612865
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.825514952553036,
+     "stock_valor_promedio": 1653864.6758333298
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.8661262735061603,
+     "stock_valor_promedio": 1696683.4072580615
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.8933397618587343,
+     "stock_valor_promedio": 1662412.904354837
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.8918077648661319,
+     "stock_valor_promedio": 1586993.688333331
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8664128678593129,
+     "stock_valor_promedio": 1511014.6151612871
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8675666966518849,
+     "stock_valor_promedio": 1435392.63633333
+    }
+   ]
+  },
+  {
+   "politica": "reponer_mes",
+   "L": 45,
+   "parametro": 1.0,
+   "fill_rate_unidades": 0.7571159082334438,
+   "fill_rate_valor": 0.7648800930322212,
+   "tasa_quiebre": 0.6343656343656343,
+   "capital_promedio": 1258162.4366724098,
+   "dias_inventario": 60.23375858219294,
+   "pedidos": 27629,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.7712965636731158,
+    "B": 0.7427184466019418,
+    "C": 0.5634443107367295
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.8192192620118598,
+    "B": 0.6470340213437872,
+    "C": 0.41140818558618586
+   },
+   "fill_rate_valor_historia_18m": 0.7915686267028378,
+   "por_mes": [
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.7997405394717775,
+     "stock_valor_promedio": 1317629.1293548348
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.7140033770630652,
+     "stock_valor_promedio": 1278602.4451666616
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.7648145616624484,
+     "stock_valor_promedio": 1336428.0361290248
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.7468648483322317,
+     "stock_valor_promedio": 1315886.837833329
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.7345683976408544,
+     "stock_valor_promedio": 1324195.7553225774
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.8099543025780216,
+     "stock_valor_promedio": 1326973.1427419325
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.8068782247107725,
+     "stock_valor_promedio": 1233371.6538333308
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.7258210635037549,
+     "stock_valor_promedio": 1068344.103064512
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.7308923444119685,
+     "stock_valor_promedio": 1012039.6201666627
+    }
+   ]
+  },
+  {
+   "politica": "rs_ingenuo",
+   "L": 15,
+   "parametro": 1.5,
+   "fill_rate_unidades": 0.8969530012456044,
+   "fill_rate_valor": 0.8915702612553792,
+   "tasa_quiebre": 0.614196516595465,
+   "capital_promedio": 1885527.0210468746,
+   "dias_inventario": 92.33906689643173,
+   "pedidos": 12785,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.8635951857124369,
+    "B": 0.8594040968342644,
+    "C": 0.7915611814345992
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.9138656822696466,
+    "B": 0.8513229453929035,
+    "C": 0.7351354110612517
+   },
+   "fill_rate_valor_historia_18m": 0.8934470622090424,
+   "por_mes": [
+    {
+     "mes": "2011-02",
+     "fill_rate_valor": 0.936598229447419,
+     "stock_valor_promedio": 2150381.7721428587
+    },
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9264255346438519,
+     "stock_valor_promedio": 1978331.0572580663
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.835150174082536,
+     "stock_valor_promedio": 1943621.6908333355
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.9018442048966315,
+     "stock_valor_promedio": 1933496.5003225799
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.8094290948096926,
+     "stock_valor_promedio": 1878149.0634999976
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.9170551788320493,
+     "stock_valor_promedio": 1906643.993548386
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9193487465572314,
+     "stock_valor_promedio": 1811099.882903225
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.8762350956412671,
+     "stock_valor_promedio": 1737348.3463333328
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.8833394268605717,
+     "stock_valor_promedio": 1684801.2633870966
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8905059348431085,
+     "stock_valor_promedio": 1597426.6408333322
+    }
+   ]
+  },
+  {
+   "politica": "rs_ingenuo",
+   "L": 45,
+   "parametro": 1.5,
+   "fill_rate_unidades": 0.9054742650902529,
+   "fill_rate_valor": 0.9019875572001865,
+   "tasa_quiebre": 0.43123543123543123,
+   "capital_promedio": 3424615.1416379344,
+   "dias_inventario": 163.95135927273807,
+   "pedidos": 10265,
+   "productos": 4047,
+   "servicio_ciclo": {
+    "A": 0.9184233323707768,
+    "B": 0.897364771151179,
+    "C": 0.8104024602219548
+   },
+   "servicio_ciclo_objetivo": {
+    "A": 0.98,
+    "B": 0.95,
+    "C": 0.9
+   },
+   "fill_rate_valor_por_clase": {
+    "A": 0.92796470455835,
+    "B": 0.8571699126748212,
+    "C": 0.7105313824414876
+   },
+   "fill_rate_valor_historia_18m": 0.9009128923100934,
+   "por_mes": [
+    {
+     "mes": "2011-03",
+     "fill_rate_valor": 0.9147284525951773,
+     "stock_valor_promedio": 3741999.3654838735
+    },
+    {
+     "mes": "2011-04",
+     "fill_rate_valor": 0.8616985089298329,
+     "stock_valor_promedio": 3502296.2571666734
+    },
+    {
+     "mes": "2011-05",
+     "fill_rate_valor": 0.8709258308716196,
+     "stock_valor_promedio": 3525987.704838712
+    },
+    {
+     "mes": "2011-06",
+     "fill_rate_valor": 0.8885620913348126,
+     "stock_valor_promedio": 3478768.9640000067
+    },
+    {
+     "mes": "2011-07",
+     "fill_rate_valor": 0.8775467062017374,
+     "stock_valor_promedio": 3435856.5106451605
+    },
+    {
+     "mes": "2011-08",
+     "fill_rate_valor": 0.9361929051515581,
+     "stock_valor_promedio": 3442899.7427419354
+    },
+    {
+     "mes": "2011-09",
+     "fill_rate_valor": 0.9310920256251797,
+     "stock_valor_promedio": 3318374.5711666713
+    },
+    {
+     "mes": "2011-10",
+     "fill_rate_valor": 0.9048027059828807,
+     "stock_valor_promedio": 3060632.5664516194
+    },
+    {
+     "mes": "2011-11",
+     "fill_rate_valor": 0.8992994476588703,
+     "stock_valor_promedio": 3015214.5393333402
+    }
+   ]
+  }
+ ],
+ "backtest": {
+  "mes": {
+   "A": {
+    "agente": {
+     "wape": 0.6690854333578191,
+     "sesgo": 0.23093103322243586
+    },
+    "ingenuo": {
+     "wape": 0.5615078697787045,
+     "sesgo": 0.0486900517925607
+    },
+    "estacional": {
+     "wape": 0.8036584101253336,
+     "sesgo": 0.24363593305082845
+    }
+   },
+   "B": {
+    "agente": {
+     "wape": 1.05023063750658,
+     "sesgo": 0.35638178966443673
+    },
+    "ingenuo": {
+     "wape": 0.7297439596012908,
+     "sesgo": 0.02596657268142333
+    },
+    "estacional": {
+     "wape": 1.2969105286958171,
+     "sesgo": 0.2871656979909533
+    }
+   },
+   "C": {
+    "agente": {
+     "wape": 1.0797786909251272,
+     "sesgo": 0.18364422731690597
+    },
+    "ingenuo": {
+     "wape": 0.8411094293475537,
+     "sesgo": -0.018868718863706984
+    },
+    "estacional": {
+     "wape": 1.2557441135491114,
+     "sesgo": -0.21605204334272224
+    }
+   },
+   "todos": {
+    "agente": {
+     "wape": 0.7906145918883003,
+     "sesgo": 0.24891451417799676
+    },
+    "ingenuo": {
+     "wape": 0.6270145030187005,
+     "sesgo": 0.036247144946488764
+    },
+    "estacional": {
+     "wape": 0.9513517266270237,
+     "sesgo": 0.19638776767109398
+    }
+   }
+  },
+  "L+R": {
+   "A": {
+    "agente": {
+     "wape": 0.6437708813961118,
+     "sesgo": 0.2979188103448682
+    },
+    "ingenuo": {
+     "wape": 0.5699019288156755,
+     "sesgo": 0.08807750661129417
+    },
+    "estacional": {
+     "wape": 0.7093157260703838,
+     "sesgo": 0.2605573418650985
+    }
+   },
+   "B": {
+    "agente": {
+     "wape": 1.053605776268966,
+     "sesgo": 0.4486261280212251
+    },
+    "ingenuo": {
+     "wape": 0.7582253766878653,
+     "sesgo": 0.04288594208347892
+    },
+    "estacional": {
+     "wape": 1.2120133825118728,
+     "sesgo": 0.3048776433895961
+    }
+   },
+   "C": {
+    "agente": {
+     "wape": 1.0503709542971582,
+     "sesgo": 0.2151844614135399
+    },
+    "ingenuo": {
+     "wape": 0.8564404629510616,
+     "sesgo": -0.01337997865194284
+    },
+    "estacional": {
+     "wape": 1.155793873889985,
+     "sesgo": -0.24296883295424698
+    }
+   },
+   "todos": {
+    "agente": {
+     "wape": 0.7701999038323089,
+     "sesgo": 0.3158102450164569
+    },
+    "ingenuo": {
+     "wape": 0.6402748082945683,
+     "sesgo": 0.06716386069428237
+    },
+    "estacional": {
+     "wape": 0.8579574029526091,
+     "sesgo": 0.2068099505971586
+    }
+   }
+  }
+ }
+}

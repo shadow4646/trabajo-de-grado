@@ -12,6 +12,7 @@ const DEFECTOS = {
   meses_ventana: 12,
   alfa_ses: 0.3,
   alfa_croston: 0.2,
+  beta_tsb: 0.2,
   corte_abc: [0.8, 0.95],
   dias_producto_nuevo: 90,
 };
@@ -129,6 +130,31 @@ function demandaAjustada(r, P) {
 }
 
 // ---------- pronostico ----------
+// TSB (Teunter, Syntetos y Babai, 2011): z (tamano de la demanda) se actualiza cuando hay demanda y p (probabilidad de
+// demanda) en cada periodo, asi el pronostico decae en los meses sin venta. Croston no lo hace y sobrestima la demanda de
+// productos que dejan de venderse (lo mostro el piloto con datos reales).
+function tsb(v, alfa, beta) {
+  const nz = v.filter((x) => x > 0);
+  if (!nz.length) return 0;
+  let z = media(nz);
+  let p = nz.length / v.length;
+  for (const x of v) {
+    if (x > 0) { z += alfa * (x - z); p += beta * (1 - p); } else p += beta * (0 - p);
+  }
+  return p * z;
+}
+
+// Recorta cada mes en 3 veces la mediana de los meses con demanda (si hay 3 o mas), para que un pedido unico enorme no
+// infle el pronostico ni la desviacion. Heuristica de diseno calibrada en el piloto.
+function acotar(valores) {
+  const nz = valores.filter((x) => x > 0).sort((a, b) => a - b);
+  if (nz.length < 3) return { serie: valores.slice(), acotado: false };
+  const k = nz.length;
+  const mediana = k % 2 ? nz[(k - 1) / 2] : (nz[k / 2 - 1] + nz[k / 2]) / 2;
+  const tope = 3 * mediana;
+  return { serie: valores.map((x) => Math.min(x, tope)), acotado: valores.some((x) => x > tope) };
+}
+
 function crostonSBA(v, alfa) {
   let z = null;
   let p = null;
@@ -157,11 +183,17 @@ function pronosticar(valores, P) {
   const adi = nz.length ? n / nz.length : Infinity;
   const cv2 = nz.length >= 2 && media(nz) > 0 ? (desvMuestral(nz) / media(nz)) ** 2 : 0;
   const patron = !nz.length ? 'sin demanda' : adi < 1.32 ? (cv2 < 0.49 ? 'suave' : 'erratica') : (cv2 < 0.49 ? 'intermitente' : 'irregular');
-  const out = { ...base, n, adi: Number.isFinite(adi) ? adi : null, cv2, patron, sigma: desvMuestral(valores), maximo: valores.reduce((mx, x) => (x > mx ? x : mx), -Infinity) };
-  if (n < 3) return { ...out, metodo: 'promedio simple (historial insuficiente)', demanda: media(valores), confianza: 'BAJA' };
-  if ((patron === 'intermitente' || patron === 'irregular') && nz.length >= 2) return { ...out, metodo: 'Croston con correccion SBA (demanda intermitente)', demanda: crostonSBA(valores, P.alfa_croston), confianza: 'MEDIA' };
-  if (n >= 6) return { ...out, metodo: 'suavizado exponencial simple', demanda: suavizadoExponencial(valores, P.alfa_ses), confianza: patron === 'suave' ? 'ALTA' : 'MEDIA' };
-  return { ...out, metodo: 'promedio movil simple (pocos meses)', demanda: media(valores), confianza: 'MEDIA' };
+  // Demanda esporadica: con historial suficiente, 2 meses o menos con venta, o un solo mes con mas de la mitad del total.
+  // No se compra automaticamente; se compra contra pedido (heuristica de diseno, ver el piloto de validacion).
+  const total = nz.reduce((a, x) => a + x, 0);
+  const esporadica = n >= 6 && nz.length > 0 && (nz.length <= 2 || nz.reduce((mx, x) => (x > mx ? x : mx), -Infinity) > 0.5 * total);
+  const { serie, acotado } = acotar(valores);
+  const out = { ...base, n, adi: Number.isFinite(adi) ? adi : null, cv2, patron, sigma: desvMuestral(serie), maximo: serie.reduce((mx, x) => (x > mx ? x : mx), -Infinity),
+    acotado, esporadica, meses_con_demanda: nz.length, mayor_mes: nz.length ? valores.reduce((mx, x) => (x > mx ? x : mx), -Infinity) : 0 };
+  if (n < 3) return { ...out, metodo: 'promedio simple (historial insuficiente)', demanda: media(serie), confianza: 'BAJA' };
+  if ((patron === 'intermitente' || patron === 'irregular') && nz.length >= 2) return { ...out, metodo: 'TSB (demanda intermitente)', demanda: tsb(serie, P.alfa_croston, P.beta_tsb), confianza: 'MEDIA' };
+  if (n >= 6) return { ...out, metodo: 'suavizado exponencial simple', demanda: suavizadoExponencial(serie, P.alfa_ses), confianza: patron === 'suave' ? 'ALTA' : 'MEDIA' };
+  return { ...out, metodo: 'promedio movil simple (pocos meses)', demanda: media(serie), confianza: 'MEDIA' };
 }
 
 // ---------- politica de reposicion ----------
@@ -314,6 +346,10 @@ function calcularInventario(datos, cfg, parametros) {
       r.cantidad = 0;
       r.confianza = 'BAJA';
       r.motivo = 'No hay stock actual ni saldo por movimiento para este producto: el stock es desconocido y no se puede recomendar una compra. Agregalo al maestro de productos.';
+    } else if (fp.esporadica && !sinMov && (quiebreActual || pol.comprar)) {
+      r.accion = 'DEMANDA ESPORADICA';
+      r.cantidad = 0;
+      r.motivo = `Vendio en ${fp.meses_con_demanda} de ${fp.n} meses y su mayor mes (${Math.round(fp.mayor_mes)}) concentra ${fp.meses_con_demanda > 2 ? 'mas de la mitad' : 'buena parte'} del total: la demanda es esporadica. Comprar contra pedido, no por reposicion automatica.`;
     } else if (quiebreActual) {
       r.accion = 'COMPRAR URGENTE';
       r.cantidad = Math.max(pol.cantidad, Math.ceil(Math.max(0, pol.S - pol.posicion)));

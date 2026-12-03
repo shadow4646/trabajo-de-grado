@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const codigo = fs.readFileSync(path.join(__dirname, '00_lib.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '01_motor.js'), 'utf8');
-const M = new Function(codigo + '\nreturn { parsearFecha, parsearNumero, detectarColumnas, clasificarTipo, normalizar, construirSerie, agregarMeses, demandaAjustada, crostonSBA, pronosticar, stockSeguridad, politica, calcularInventario, indicadores, backtest, DEFECTOS, diaNum, isoDe, mesIndice };')();
+const M = new Function(codigo + '\nreturn { parsearFecha, parsearNumero, detectarColumnas, clasificarTipo, normalizar, construirSerie, agregarMeses, demandaAjustada, crostonSBA, tsb, acotar, pronosticar, stockSeguridad, politica, calcularInventario, indicadores, backtest, DEFECTOS, diaNum, isoDe, mesIndice };')();
 let fallos = 0;
 const ok = (nombre, cond, detalle) => { if (!cond) { fallos++; console.log(`FALLA ${nombre}${detalle !== undefined ? ': ' + detalle : ''}`); } };
 const cerca = (nombre, a, b, tol) => ok(nombre, Math.abs(a - b) <= (tol === undefined ? 0.01 : tol), `obtenido ${a}, esperado ${b}`);
@@ -71,6 +71,22 @@ cerca('mes parcial largo se escala', M.demandaAjustada({ activos: 20, dias_mes: 
 
 // ---- pronostico y patron ----
 cerca('Croston SBA', M.crostonSBA([0, 0, 10, 0, 0, 10, 0, 0, 10], 0.2), 0.9 * (10 / 3), 0.001);
+// TSB: p0 = 3/9, z0 = 10; p decae 0.8 en cada mes sin venta y sube 0.2(1 - p) con venta. Calculado a mano: 0.399568 * 10
+cerca('TSB', M.tsb([0, 0, 10, 0, 0, 10, 0, 0, 10], 0.2, 0.2), 3.9956804, 0.00001);
+// Tras 9 meses sin venta p queda en (p tras las 3 ventas) * 0.8^9: el pronostico cae por debajo del 15 % del tamano
+ok('TSB decae sin ventas', M.tsb([50, 40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0.2, 0.2) < 0.15 * 50, M.tsb([50, 40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0.2, 0.2));
+ok('TSB sin ventas', M.tsb([0, 0, 0], 0.2, 0.2) === 0);
+// Acotacion: un mes con un pedido unico se recorta a 3 veces la mediana de los meses con venta
+const ac = M.acotar([1, 1, 1, 100]);
+ok('acotar recorta', ac.acotado && ac.serie[3] === 3, JSON.stringify(ac));
+ok('acotar no toca series con menos de 3 meses con venta', !M.acotar([0, 7026, 4, 0]).acotado);
+// Demanda esporadica (piloto con datos reales: una venta enorme y luego ceros)
+ok('esporadica: un solo mes', M.pronosticar([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13119], M.DEFECTOS).esporadica);
+ok('esporadica: un mes con mas de la mitad', M.pronosticar([1, 1, 1, 100, 1, 1], M.DEFECTOS).esporadica);
+ok('no esporadica: demanda regular', !M.pronosticar([5, 6, 5, 7, 6, 5], M.DEFECTOS).esporadica);
+ok('no esporadica: historial corto', !M.pronosticar([0, 0, 900], M.DEFECTOS).esporadica);
+const pi = M.pronosticar([404, 138, 13119, 0, 0, 0, 0, 0, 0, 0, 0, 0], M.DEFECTOS);
+ok('intermitente con pico usa TSB y queda muy por debajo del pico', pi.metodo.startsWith('TSB') && pi.demanda < 500, JSON.stringify({ metodo: pi.metodo, demanda: pi.demanda }));
 ok('patron suave', M.pronosticar([100, 105, 98, 102, 101, 99, 103], P).patron === 'suave');
 ok('patron intermitente', M.pronosticar([0, 0, 10, 0, 0, 11, 0, 0, 9, 0], P).patron === 'intermitente');
 ok('patron irregular', M.pronosticar([0, 0, 2, 0, 0, 40, 0, 0, 5, 0], P).patron === 'irregular');

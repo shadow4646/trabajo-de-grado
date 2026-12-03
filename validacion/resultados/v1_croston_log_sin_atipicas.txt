@@ -1,0 +1,16 @@
+productos: 4047 | clase A/B/C: {'A': 959, 'B': 1029, 'C': 2059}
+backtest de origen movil (237s): {'mes': {'agente': 0.791, 'ingenuo': 0.627, 'estacional': 0.951}, 'L+R': {'agente': 0.77, 'ingenuo': 0.64, 'estacional': 0.858}}
+agente       L=30  p=1.0  fill valor 0.902 | quiebre 0.415 | dias inv 129.9 | ciclo A/B/C 0.954/0.919/0.764 | 202.7s
+agente       L=30  p=0.5  fill valor 0.849 | quiebre 0.574 | dias inv 94.4 | ciclo A/B/C 0.896/0.863/0.701 | 113.4s
+agente       L=30  p=1.5  fill valor 0.929 | quiebre 0.314 | dias inv 168.3 | ciclo A/B/C 0.978/0.946/0.806 | 132.4s
+agente       L=15  p=1.0  fill valor 0.914 | quiebre 0.434 | dias inv 110.7 | ciclo A/B/C 0.951/0.912/0.761 | 91.6s
+agente       L=45  p=1.0  fill valor 0.906 | quiebre 0.362 | dias inv 157.7 | ciclo A/B/C 0.953/0.919/0.760 | 135.4s
+reponer_mes  L=30  p=1.0  fill valor 0.807 | quiebre 0.588 | dias inv 68.2 | ciclo A/B/C 0.846/0.813/0.627 | 0.2s
+reponer_mes  L=30  p=1.5  fill valor 0.935 | quiebre 0.319 | dias inv 165.6 | ciclo A/B/C 0.972/0.942/0.813 | 0.2s
+rs_ingenuo   L=30  p=1.0  fill valor 0.709 | quiebre 0.776 | dias inv 64.1 | ciclo A/B/C 0.691/0.733/0.664 | 0.2s
+rs_ingenuo   L=30  p=1.5  fill valor 0.894 | quiebre 0.536 | dias inv 127.9 | ciclo A/B/C 0.907/0.897/0.810 | 0.2s
+rs_ingenuo   L=30  p=2.0  fill valor 0.945 | quiebre 0.328 | dias inv 199.6 | ciclo A/B/C 0.965/0.945/0.878 | 0.2s
+reponer_mes  L=15  p=1.0  fill valor 0.875 | quiebre 0.501 | dias inv 79.8 | ciclo A/B/C 0.907/0.855/0.668 | 0.2s
+reponer_mes  L=45  p=1.0  fill valor 0.765 | quiebre 0.634 | dias inv 60.2 | ciclo A/B/C 0.771/0.743/0.563 | 0.2s
+rs_ingenuo   L=15  p=1.5  fill valor 0.892 | quiebre 0.614 | dias inv 92.3 | ciclo A/B/C 0.864/0.859/0.792 | 0.2s
+rs_ingenuo   L=45  p=1.5  fill valor 0.902 | quiebre 0.431 | dias inv 164.0 | ciclo A/B/C 0.918/0.897/0.810 | 0.2s

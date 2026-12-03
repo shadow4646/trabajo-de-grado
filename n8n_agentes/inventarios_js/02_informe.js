@@ -55,6 +55,7 @@ function armarInforme(entrada) {
   const sobre = por('SOBRESTOCK').sort((a, b) => b.exceso_valor - a.exceso_valor);
   const suficientes = rs.filter((r) => r.accion === 'NO COMPRAR' || r.accion === 'SIN DEMANDA').sort((a, b) => (a.cobertura ?? 1e9) - (b.cobertura ?? 1e9));
   const revisar = por('REVISAR DATOS');
+  const esporadicos = por('DEMANDA ESPORADICA').sort((a, b) => b.valor_stock - a.valor_stock);
   const inactivos = por('INACTIVO');
   const movidos = rs.filter((r) => r.accion !== 'INACTIVO' && (r.salidas_mes > 0 || r.entradas_mes > 0)).sort((a, b) => b.salidas_mes * b.costo - a.salidas_mes * a.costo);
   const aSurtir = [...urgentes, ...normales];
@@ -82,6 +83,7 @@ function armarInforme(entrada) {
   L.push(`- **Sin movimiento:** ${sinMov.length}; **nunca se movieron:** ${nunca.length}. Capital inmovilizado: **${dinero(ind.valor_muerto)}** (${pct(ind.pct_muerto)} del inventario).`);
   L.push(`- **Sobrestock:** ${sobre.length} producto${sobre.length === 1 ? '' : 's'}, capital en exceso ${dinero(ind.capital_exceso)}.`);
   L.push(`- **Inventario:** ${dinero(ind.valor_inventario)}. Rotacion anual ${ind.rotacion_anual ? num(Math.round(ind.rotacion_anual * 10) / 10) : '-'} veces (${ind.dias_inventario ? miles(ind.dias_inventario) : '-'} dias de inventario).`);
+  if (esporadicos.length) L.push(`- **Demanda esporadica:** ${esporadicos.length} producto${esporadicos.length === 1 ? '' : 's'} para comprar contra pedido, no por reposicion automatica.`);
   if (revisar.length) L.push(`- **Revisar datos:** ${revisar.length} producto${revisar.length === 1 ? '' : 's'} sin stock conocido, no se recomienda compra para ellos.`);
   L.push('');
   if (comentario) { L.push(comentario); L.push(''); }
@@ -148,6 +150,7 @@ function armarInforme(entrada) {
   L.push('## No comprar: stock suficiente');
   if (!suficientes.length) L.push('Ninguno.\n');
   else tabla(['Producto', 'Stock', 'Cobertura (dias)', 'Punto de reorden', 'Posicion proyectada'], suficientes.slice(0, LIMITE).map((r) => [nombre(r), num(r.stock), cob(r), num(r.rop), num(r.proyectada)]));
+  if (esporadicos.length) { L.push('## Comprar contra pedido (demanda esporadica)'); tabla(['Producto', 'Stock', 'Motivo'], esporadicos.slice(0, LIMITE).map((r) => [nombre(r), num(r.stock), r.motivo])); }
   if (revisar.length) { L.push('## Revisar datos'); tabla(['Producto', 'Motivo'], revisar.map((r) => [nombre(r), r.motivo])); }
   if (inactivos.length) L.push(`${inactivos.length} producto${inactivos.length === 1 ? '' : 's'} marcado${inactivos.length === 1 ? '' : 's'} como inactivo${inactivos.length === 1 ? '' : 's'} en el maestro no se analizan.\n`);
 
@@ -180,7 +183,7 @@ function armarInforme(entrada) {
   L.push('');
   L.push('## Como se calcula');
   L.push('- **Demanda:** salidas netas de devoluciones de clientes. Ajustes, traslados y devoluciones a proveedores no cuentan como demanda. En los meses con dias en cero la demanda se corrige por los dias con stock (tope de 2 veces); si mas de la mitad del mes estuvo en cero se trata como dato faltante.');
-  L.push('- **Pronostico:** promedio simple con menos de 3 meses, promedio movil con 3 a 5, suavizado exponencial simple con 6 o mas y Croston con correccion de Syntetos y Boylan si la demanda es intermitente.');
+  L.push('- **Pronostico:** promedio simple con menos de 3 meses, promedio movil con 3 a 5, suavizado exponencial simple con 6 o mas y TSB (Teunter, Syntetos y Babai) si la demanda es intermitente. Antes de pronosticar, cada mes se acota en 3 veces la mediana de los meses con venta, para que un pedido unico no infle el pronostico.');
   L.push(`- **Reposicion (revision periodica):** se compra si la posicion proyectada al proximo corte (stock mas pedidos en transito, menos la demanda de ${res.P.R_dias} dias) cae bajo el punto de reorden. Se pide hasta el nivel objetivo S = demanda x (plazo + ${res.P.R_dias} dias) + stock de seguridad. Como la revision es mensual, se pide lo que no alcanzaria hasta el siguiente corte.`);
   L.push('- **Stock de seguridad:** Z x desviacion estandar mensual x raiz((plazo + revision) / 30), con desviacion del plazo si el maestro la trae. Con menos de 6 meses se usa demanda maxima menos promedio. Nivel de servicio: A 98%, B 95%, C 90%.');
   L.push(`- **Sin movimiento:** sin salidas por mas de max(${res.P.dias_sin_movimiento_min} dias, 3 veces el intervalo normal entre salidas). **Sobrestock:** cobertura mayor que max(2 x (plazo + revision), ${res.P.cobertura_maxima_sector[res.P.sector] || res.P.cobertura_maxima_sector.general} dias del sector "${res.P.sector}"). Los umbrales por sector son orientativos.`);

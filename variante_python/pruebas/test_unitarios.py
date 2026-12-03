@@ -98,6 +98,25 @@ class TestDemandaYPronostico(unittest.TestCase):
         self.assertIn("exponencial", motor.pronosticar([10, 12, 11, 13, 12, 14, 13], P)["metodo"])
         self.assertIn("movil", motor.pronosticar([10, 12, 11, 13], P)["metodo"])
 
+    def test_tsb_acotacion_y_demanda_esporadica(self):
+        """Cambio por el piloto con datos reales: Croston sobrestimaba productos con una venta unica enorme y luego ceros."""
+        P = motor.DEFECTOS
+        # TSB: p0 = 3/9, z0 = 10; calculado a mano: 0.399568 * 10
+        self.assertAlmostEqual(motor.tsb([0, 0, 10, 0, 0, 10, 0, 0, 10], 0.2, 0.2), 3.9956804, delta=0.00001)
+        self.assertLess(motor.tsb([50, 40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0.2, 0.2), 0.15 * 50, "decae en los meses sin venta")
+        self.assertEqual(motor.tsb([0, 0, 0], 0.2, 0.2), 0)
+        serie, acotado = motor.acotar([1, 1, 1, 100])
+        self.assertTrue(acotado)
+        self.assertEqual(serie[3], 3)
+        self.assertFalse(motor.acotar([0, 7026, 4, 0])[1], "menos de 3 meses con venta no se acotan")
+        self.assertTrue(motor.pronosticar([0] * 11 + [13119], P)["esporadica"])
+        self.assertTrue(motor.pronosticar([1, 1, 1, 100, 1, 1], P)["esporadica"])
+        self.assertFalse(motor.pronosticar([5, 6, 5, 7, 6, 5], P)["esporadica"])
+        self.assertFalse(motor.pronosticar([0, 0, 900], P)["esporadica"], "historial corto")
+        pi = motor.pronosticar([404, 138, 13119] + [0] * 9, P)
+        self.assertTrue(pi["metodo"].startswith("TSB"))
+        self.assertLess(pi["demanda"], 500)
+
 
 class TestLectura(unittest.TestCase):
     def test_fechas_y_numeros(self):

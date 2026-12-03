@@ -31,3 +31,11 @@ n8n_agentes/inventarios_js/_prueba_*
 
 # Salidas locales de la variante de Python
 variante_python/informes/
+
+# Validacion: los datos publicos se descargan con las instrucciones de validacion/README.md (no se redistribuyen);
+# los informes de proveedores traen contactos de personas (correos y celulares), por eso no se suben
+validacion/datos/
+validacion/proveedores/
+
+# Salida de la herramienta graphify (local)
+graphify-out/

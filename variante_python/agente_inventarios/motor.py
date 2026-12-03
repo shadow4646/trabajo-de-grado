@@ -34,6 +34,7 @@ DEFECTOS = {
     "meses_ventana": 12,
     "alfa_ses": 0.3,
     "alfa_croston": 0.2,
+    "beta_tsb": 0.2,
     "corte_abc": [0.8, 0.95],
     "dias_producto_nuevo": 90,
 }
@@ -197,6 +198,36 @@ def demanda_ajustada(r, P):
 
 
 # ---------- pronostico ----------
+def tsb(v, alfa, beta):
+    """TSB (Teunter, Syntetos y Babai, 2011): z (tamano de la demanda) se actualiza cuando hay demanda y p (probabilidad
+    de demanda) en cada periodo, asi el pronostico decae en los meses sin venta. Croston no lo hace y sobrestima la demanda
+    de productos que dejan de venderse (lo mostro el piloto con datos reales)."""
+    nz = [x for x in v if x > 0]
+    if not nz:
+        return 0
+    z = media(nz)
+    p = len(nz) / len(v)
+    for x in v:
+        if x > 0:
+            z += alfa * (x - z)
+            p += beta * (1 - p)
+        else:
+            p += beta * (0 - p)
+    return p * z
+
+
+def acotar(valores):
+    """Recorta cada mes en 3 veces la mediana de los meses con demanda (si hay 3 o mas), para que un pedido unico enorme no
+    infle el pronostico ni la desviacion. Heuristica de diseno calibrada en el piloto. Devuelve (serie, hubo_recorte)."""
+    nz = sorted(x for x in valores if x > 0)
+    if len(nz) < 3:
+        return list(valores), False
+    k = len(nz)
+    mediana = nz[k // 2] if k % 2 else (nz[k // 2 - 1] + nz[k // 2]) / 2
+    tope = 3 * mediana
+    return [min(x, tope) for x in valores], any(x > tope for x in valores)
+
+
 def croston_sba(v, alfa):
     z = None
     p = None
@@ -237,14 +268,20 @@ def pronosticar(valores, P):
         patron = "suave" if cv2 < 0.49 else "erratica"
     else:
         patron = "intermitente" if cv2 < 0.49 else "irregular"
-    out = {**base, "n": n, "adi": adi if math.isfinite(adi) else None, "cv2": cv2, "patron": patron, "sigma": desv_muestral(valores), "maximo": _maximo(valores)}
+    # Demanda esporadica: con historial suficiente, 2 meses o menos con venta, o un solo mes con mas de la mitad del total.
+    # No se compra automaticamente; se compra contra pedido (heuristica de diseno, ver el piloto de validacion).
+    total = suma(nz)
+    esporadica = n >= 6 and bool(nz) and (len(nz) <= 2 or max(nz) > 0.5 * total)
+    serie, acotado = acotar(valores)
+    out = {**base, "n": n, "adi": adi if math.isfinite(adi) else None, "cv2": cv2, "patron": patron, "sigma": desv_muestral(serie), "maximo": _maximo(serie),
+           "acotado": acotado, "esporadica": esporadica, "meses_con_demanda": len(nz), "mayor_mes": _maximo(valores) if nz else 0}
     if n < 3:
-        return {**out, "metodo": "promedio simple (historial insuficiente)", "demanda": media(valores), "confianza": "BAJA"}
+        return {**out, "metodo": "promedio simple (historial insuficiente)", "demanda": media(serie), "confianza": "BAJA"}
     if patron in ("intermitente", "irregular") and len(nz) >= 2:
-        return {**out, "metodo": "Croston con correccion SBA (demanda intermitente)", "demanda": croston_sba(valores, P["alfa_croston"]), "confianza": "MEDIA"}
+        return {**out, "metodo": "TSB (demanda intermitente)", "demanda": tsb(serie, P["alfa_croston"], P["beta_tsb"]), "confianza": "MEDIA"}
     if n >= 6:
-        return {**out, "metodo": "suavizado exponencial simple", "demanda": suavizado_exponencial(valores, P["alfa_ses"]), "confianza": "ALTA" if patron == "suave" else "MEDIA"}
-    return {**out, "metodo": "promedio movil simple (pocos meses)", "demanda": media(valores), "confianza": "MEDIA"}
+        return {**out, "metodo": "suavizado exponencial simple", "demanda": suavizado_exponencial(serie, P["alfa_ses"]), "confianza": "ALTA" if patron == "suave" else "MEDIA"}
+    return {**out, "metodo": "promedio movil simple (pocos meses)", "demanda": media(serie), "confianza": "MEDIA"}
 
 
 # ---------- politica de reposicion ----------
@@ -445,6 +482,11 @@ def calcular_inventario(datos, cfg, parametros=None):
             r["cantidad"] = 0
             r["confianza"] = "BAJA"
             r["motivo"] = "No hay stock actual ni saldo por movimiento para este producto: el stock es desconocido y no se puede recomendar una compra. Agregalo al maestro de productos."
+        elif fp.get("esporadica") and not sin_mov and (quiebre_actual or pol["comprar"]):
+            r["accion"] = "DEMANDA ESPORADICA"
+            r["cantidad"] = 0
+            r["motivo"] = "Vendio en %s de %s meses y su mayor mes (%s) concentra %s del total: la demanda es esporadica. Comprar contra pedido, no por reposicion automatica." % (
+                js_str(fp["meses_con_demanda"]), js_str(fp["n"]), js_str(js_round(fp["mayor_mes"])), "mas de la mitad" if fp["meses_con_demanda"] > 2 else "buena parte")
         elif quiebre_actual:
             r["accion"] = "COMPRAR URGENTE"
             r["cantidad"] = max(pol["cantidad"], math.ceil(max(0, pol["S"] - pol["posicion"])))

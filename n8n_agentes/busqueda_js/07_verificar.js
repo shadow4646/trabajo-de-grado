@@ -30,6 +30,15 @@ const baseDeUnidad = (u) => {
   if (k in FACT_VOL) return { k, base: 'l', f: FACT_VOL[k] };
   if (['unidad', 'unidades', 'und', 'u', 'pieza', 'piezas', 'pza'].includes(k)) return { k: 'unidad', base: 'unidad', f: 1 };
   if (k === 'docena') return { k, base: 'unidad', f: 12 };
+  if (k === 'galones') return { k: 'galon', base: 'l', f: FACT_VOL.galon };
+  // Empaques que no son masa ni volumen (resma, caja, botella, rollo, paquete): la propia palabra es la base, en singular.
+  // Asi las ofertas con la misma unidad se comparan entre si (la validacion con papel bond mostro que sin esto ninguna
+  // oferta por resma se normalizaba y no habia mediana).
+  if (/^[a-z]{3,15}$/.test(k)) {
+    // Plural en espanol: "-es" solo tras r, l, n, d o z (pares, millares); en lo demas se quita la "-s" (paquetes, resmas)
+    const sing = /[rlndz]es$/.test(k) && k.length > 4 ? k.slice(0, -2) : (k.endsWith('s') && k.length > 3 ? k.slice(0, -1) : k);
+    return { k: sing, base: sing, f: 1 };
+  }
   return null;
 };
 const soloDigitos = (t) => String(t ?? '').replace(/\D/g, '');

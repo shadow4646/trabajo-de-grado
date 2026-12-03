@@ -204,6 +204,7 @@ def armar_informe(res, ind, cfg, comentario="", uso=None, tiempos=None, modelo="
     sobre = sorted(por("SOBRESTOCK"), key=lambda r: -r["exceso_valor"])
     suficientes = sorted([r for r in rs if r["accion"] in ("NO COMPRAR", "SIN DEMANDA")], key=_cob_clave)
     revisar = por("REVISAR DATOS")
+    esporadicos = sorted(por("DEMANDA ESPORADICA"), key=lambda r: -r["valor_stock"])
     inactivos = por("INACTIVO")
     movidos = sorted([r for r in rs if r["accion"] != "INACTIVO" and (r["salidas_mes"] > 0 or r["entradas_mes"] > 0)], key=lambda r: -(r["salidas_mes"] * r["costo"]))
     a_surtir = urgentes + normales
@@ -253,6 +254,8 @@ def armar_informe(res, ind, cfg, comentario="", uso=None, tiempos=None, modelo="
     L.append("- **Sobrestock:** %d producto%s, capital en exceso %s." % (len(sobre), s_(len(sobre)), dinero(ind["capital_exceso"])))
     rot = num(js_round(ind["rotacion_anual"] * 10) / 10) if ind["rotacion_anual"] else "-"
     L.append("- **Inventario:** %s. Rotacion anual %s veces (%s dias de inventario)." % (dinero(ind["valor_inventario"]), rot, miles(ind["dias_inventario"]) if ind["dias_inventario"] else "-"))
+    if esporadicos:
+        L.append("- **Demanda esporadica:** %d producto%s para comprar contra pedido, no por reposicion automatica." % (len(esporadicos), s_(len(esporadicos))))
     if revisar:
         L.append("- **Revisar datos:** %d producto%s sin stock conocido, no se recomienda compra para ellos." % (len(revisar), s_(len(revisar))))
     L.append("")
@@ -356,6 +359,9 @@ def armar_informe(res, ind, cfg, comentario="", uso=None, tiempos=None, modelo="
         L.append("Ninguno.\n")
     else:
         tabla(["Producto", "Stock", "Cobertura (dias)", "Punto de reorden", "Posicion proyectada"], [[nombre(r), num(r["stock"]), cob(r), num(r["rop"]), num(r["proyectada"])] for r in suficientes[:LIMITE]])
+    if esporadicos:
+        L.append("## Comprar contra pedido (demanda esporadica)")
+        tabla(["Producto", "Stock", "Motivo"], [[nombre(r), num(r["stock"]), r["motivo"]] for r in esporadicos[:LIMITE]])
     if revisar:
         L.append("## Revisar datos")
         tabla(["Producto", "Motivo"], [[nombre(r), r["motivo"]] for r in revisar])
@@ -405,7 +411,7 @@ def armar_informe(res, ind, cfg, comentario="", uso=None, tiempos=None, modelo="
     L.append("")
     L.append("## Como se calcula")
     L.append("- **Demanda:** salidas netas de devoluciones de clientes. Ajustes, traslados y devoluciones a proveedores no cuentan como demanda. En los meses con dias en cero la demanda se corrige por los dias con stock (tope de 2 veces); si mas de la mitad del mes estuvo en cero se trata como dato faltante.")
-    L.append("- **Pronostico:** promedio simple con menos de 3 meses, promedio movil con 3 a 5, suavizado exponencial simple con 6 o mas y Croston con correccion de Syntetos y Boylan si la demanda es intermitente.")
+    L.append("- **Pronostico:** promedio simple con menos de 3 meses, promedio movil con 3 a 5, suavizado exponencial simple con 6 o mas y TSB (Teunter, Syntetos y Babai) si la demanda es intermitente. Antes de pronosticar, cada mes se acota en 3 veces la mediana de los meses con venta, para que un pedido unico no infle el pronostico.")
     L.append("- **Reposicion (revision periodica):** se compra si la posicion proyectada al proximo corte (stock mas pedidos en transito, menos la demanda de %s dias) cae bajo el punto de reorden. Se pide hasta el nivel objetivo S = demanda x (plazo + %s dias) + stock de seguridad. Como la revision es mensual, se pide lo que no alcanzaria hasta el siguiente corte." % (js_str(P["R_dias"]), js_str(P["R_dias"])))
     L.append("- **Stock de seguridad:** Z x desviacion estandar mensual x raiz((plazo + revision) / 30), con desviacion del plazo si el maestro la trae. Con menos de 6 meses se usa demanda maxima menos promedio. Nivel de servicio: A 98%, B 95%, C 90%.")
     sector = P["cobertura_maxima_sector"].get(P["sector"]) or P["cobertura_maxima_sector"]["general"]
