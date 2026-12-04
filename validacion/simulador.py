@@ -112,17 +112,19 @@ def pedidos_agente(D, base_filas, filas_sim, stock, transito, L, zmult, dia):
     res = calcular_inventario(datos, {"mes": ym(mes_anterior(hoy))}, {"lead_time_defecto": L, "R_dias": R, "z_por_clase": z})
     q = np.zeros(len(D["skus"]))
     pron = np.full(len(D["skus"]), np.nan)
+    esporadico = np.zeros(len(D["skus"]), bool)
     pos = {s: i for i, s in enumerate(D["skus"])}
     for r in res["resultados"]:
         i = pos.get(r["sku"])
         if i is None:
             continue
+        esporadico[i] = r["accion"] == "DEMANDA ESPORADICA"
         if r["accion"] in ACCIONES_COMPRA:
             q[i] = max(0, r["cantidad"])
         p = r.get("pron") or {}
         if p.get("demanda") is not None:
             pron[i] = p["demanda"]
-    return q, pron
+    return q, pron, esporadico
 
 
 def simular(D, politica, L, param, excluir_info=""):
@@ -137,6 +139,7 @@ def simular(D, politica, L, param, excluir_info=""):
     stock_dia = np.zeros((n, DIAS_SIM))
     pedidos = 0
     pronosticos = {}
+    esporadicos = np.zeros(n, bool)
     base_filas, filas_sim = [], []
     if politica == "agente":
         # Saldo de apertura: como no se sabe si la empresa real tuvo quiebres, se supone que no los tuvo durante el
@@ -156,8 +159,9 @@ def simular(D, politica, L, param, excluir_info=""):
         hoy = INICIO_SIM + timedelta(days=t)
         if t in revisiones:
             if politica == "agente":
-                q, pron = pedidos_agente(D, base_filas, filas_sim, stock, transito, L, param, t)
+                q, pron, esp = pedidos_agente(D, base_filas, filas_sim, stock, transito, L, param, t)
                 pronosticos[t] = pron
+                esporadicos |= esp
             else:
                 # Demanda que la empresa simulada vio el mes anterior (ventas atendidas; en la primera revision, el entrenamiento)
                 ini = (mes_anterior(hoy) - INICIO_SIM).days
@@ -186,8 +190,32 @@ def simular(D, politica, L, param, excluir_info=""):
         if politica == "agente":
             for i in np.nonzero(servida)[0]:
                 filas_sim.append({"fecha": hoy, "sku": D["skus"][i], "tipo": "venta", "cantidad": float(servida[i])})
-    return {"atendida": atendida, "perdida": perdida, "stock": stock_dia, "pedidos": pedidos, "pronosticos": pronosticos,
+    return {"atendida": atendida, "perdida": perdida, "stock": stock_dia, "pedidos": pedidos, "pronosticos": pronosticos, "esporadicos": esporadicos,
             "revisiones": revisiones, "segundos": round(time.perf_counter() - t0, 1)}
+
+
+def metricas_basicas(D, sim, L, sel):
+    """Fill rate, quiebre, dias de inventario y servicio por ciclo sobre los productos sel."""
+    ini = L + R
+    p = D["precio"][sel][:, None]
+    d = D["d_sim"][sel][:, ini:]
+    at = sim["atendida"][sel][:, ini:]
+    pe = sim["perdida"][sel][:, ini:]
+    st = sim["stock"][sel][:, ini:]
+    con_dem = d.sum(axis=1) > 0
+    meses = [t for t in sim["revisiones"] if t >= ini] + [DIAS_SIM]
+    ciclos = {c: [0, 0] for c in "ABC"}
+    for a, b in zip(meses[:-1], meses[1:]):
+        dm = D["d_sim"][sel][:, a:b].sum(axis=1)
+        pm = sim["perdida"][sel][:, a:b].sum(axis=1)
+        for c in "ABC":
+            m = (D["clase"][sel] == c) & (dm > 0)
+            ciclos[c][0] += int((m & (pm == 0)).sum())
+            ciclos[c][1] += int(m.sum())
+    return {"productos": int(sel.sum()), "fill_rate_unidades": float(at.sum() / d.sum()), "fill_rate_valor": float((at * p).sum() / (d * p).sum()),
+            "tasa_quiebre": float(((pe > 0).any(axis=1) & con_dem).sum() / con_dem.sum()),
+            "dias_inventario": float((st * p).sum(axis=0).mean() / ((d * p).sum(axis=0).mean())),
+            "servicio_ciclo": {c: (ciclos[c][0] / ciclos[c][1] if ciclos[c][1] else None) for c in "ABC"}}
 
 
 def metricas(D, sim, L):
@@ -314,9 +342,20 @@ def main():
     todo["backtest"] = backtest(D, pronosticos_origen_movil(D, 30), 30)
     print("backtest de origen movil (%.0fs):" % (time.perf_counter() - t0),
           {h: {k: round(v["wape"], 3) for k, v in m["todos"].items()} for h, m in todo["backtest"].items()}, flush=True)
+    excluir = None
     for politica, L, param in escenarios(a.rapido):
         sim = simular(D, politica, L, param)
         m = metricas(D, sim, L)
+        if excluir is None and politica == "agente":
+            # Productos que el agente marco como demanda esporadica en alguna revision del escenario base: se compran
+            # contra pedido, proceso que el simulador no modela (su demanda cuenta como perdida). Se reporta tambien sin ellos.
+            excluir = sim["esporadicos"].copy()
+            p = D["precio"]
+            dem_valor = (D["d_sim"] * p[:, None]).sum(axis=1)
+            todo["esporadicos"] = {"productos": int(excluir.sum()), "pct_productos": float(excluir.mean()),
+                                   "pct_demanda_valor": float(dem_valor[excluir].sum() / dem_valor.sum())}
+        if excluir is not None:
+            m["sin_esporadicos"] = metricas_basicas(D, sim, L, ~excluir)
         fila = {"politica": politica, "L": L, "parametro": param, **m}
         todo["escenarios"].append(fila)
         print("%-12s L=%-3d p=%-4s fill valor %.3f | quiebre %.3f | dias inv %.1f | ciclo A/B/C %s | %ss" % (
