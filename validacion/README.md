@@ -1,6 +1,6 @@
 # Validación: piloto con datos públicos de demanda real
 
-Validación del Agente Gestor de Inventarios (Fase 6) con un conjunto de datos público, porque no se contó con una empresa que facilitara su kardex en el tiempo del proyecto. Se presenta como **piloto con datos públicos de demanda real**, no como caso de una empresa.
+Validación de los dos agentes (Fase 6). El de inventarios se valida con un conjunto de datos público, porque no se contó con una empresa que facilitara su kardex en el tiempo del proyecto. Se presenta como **piloto con datos públicos de demanda real**, no como caso de una empresa.
 
 ## Datos
 
@@ -39,9 +39,38 @@ python simulador.py --rapido        # solo el escenario base, para probar
 
 Los resultados quedan en `resultados/resultados.json` y `resultados/resultados_sin_atipicas.json`.
 
+## Resultados del agente de inventarios
+
+Detalle en `resultados/resumen.md` y figuras en `resultados/figuras/` (se regeneran con `python analizar.py`).
+
+- **Defecto encontrado y corregido.** Croston con corrección SBA sobrestimaba los productos con una venta única muy grande seguida de meses sin ventas (en un corte, 94 536 unidades pronosticadas frente a 9 786 vendidas). Se reemplazó por TSB (Teunter, Syntetos y Babai, 2011), se acotan los meses atípicos y se agregó la decisión DEMANDA ESPORADICA (comprar contra pedido). Los resultados anteriores quedan en `resultados/v1_croston_*`.
+- **Pronóstico** (WAPE, 12 cortes): agente 0.686 frente a 0.656 del ingenuo a un mes, y 0.653 frente a 0.669 al horizonte de compra (antes del cambio: 0.863 y 0.845). No supera al ingenuo a un mes en las clases A y B.
+- **Política a igual capital** (L = 30, sin los productos esporádicos): entre 0.4 y 2.2 puntos más de fill rate que reponer lo vendido y entre 0.8 y 7.3 más que la revisión con pronóstico ingenuo, con la mitad de pedidos que reponer lo vendido. Con todos los productos, 0.6 puntos menos que reponer lo vendido con poco inventario y entre 0.5 y 5.0 más con más inventario.
+- **No alcanza el servicio objetivo** por clase (A 94.1 % frente a 98 %, con Z × 1) y cae en el pico de octubre y noviembre (84 % y 83 %) porque no modela la estacionalidad.
+
+## Validación del agente de proveedores
+
+Dos productos que compraría una empresa en Bogotá: papel bond carta 75 g en resmas de 500 hojas (apalancable, muchos proveedores) y tinta original Videojet V467-D para una codificadora de inyección continua (cuello de botella, solo distribuidor autorizado). Tres corridas rápidas iguales y una profunda por producto, con el flujo real de n8n, SearXNG y Claude Haiku 4.5:
+
+```
+bash serie_proveedores.sh        # las 8 corridas, espaciadas 25 min; espera a que respondan al menos 2 buscadores
+python auditar_proveedores.py    # vuelve a buscar cada precio en su página y calcula el Jaccard de finalistas
+```
+
+Los informes y la auditoría quedan en `proveedores/`, que no se sube al repositorio porque los informes traen correos y teléfonos de personas.
+
+- **Defecto encontrado y corregido.** Las ofertas por resma, caja o rollo no se normalizaban (no había mediana de precios). Ahora la palabra de empaque es la unidad base (`n8n_agentes/busqueda_js/test_unidades.js`).
+- **Entorno.** Los buscadores gratuitos suspenden la dirección del equipo tras una o dos corridas seguidas; con un solo buscador el agente propuso un diccionario y un blog como finalistas.
+- **Corridas:** rápidas de 46 a 79 s y 0.02 a 0.06 USD; profundas de 114 y 174 s y 0.05 y 0.11 USD (costo estimado con tokens medidos).
+- **Auditoría del papel** (31 ofertas únicas): ninguna fabricada; las 21 que se pudieron volver a revisar tienen el precio de la página. Solo 8 son del producto pedido y comparables: el agente no filtra la especificación (115 g, A4, tamaño oficio) y no convirtió una caja de 10 resmas. Precio típico al por mayor: 25.68 COP por hoja, pero de un solo proveedor.
+- **Tinta:** ningún precio publicado en 4 corridas y no recomendó por precio, pero tampoco encontró un distribuidor autorizado en Colombia; tomó una página de la plataforma de videos Vidyard por un proveedor y, en la profunda, listas de expositores de ferias.
+- **Repetibilidad** (Jaccard de finalistas entre corridas rápidas): 0.73 en promedio en el papel y 0.47 en la tinta.
+- **Kraljic:** propuso "no crítico" para el papel y "estratégico" para la tinta; coincide con el perfil experto en el riesgo de suministro y difiere en el impacto (apalancable y cuello de botella).
+- **No evaluado:** contraste con una cotización real (se pidió una, sin respuesta), búsqueda manual cronometrada, cobertura frente a una lista del sector y resistencia a páginas con instrucciones ocultas.
+
 ## Limitaciones
 
-- La demanda es la **observada** por la empresa real, que también tuvo quiebres: es una cota inferior de la demanda verdadera y las ventas perdidas simuladas están subestimadas para todas las políticas por igual. La comparación entre políticas es válida; una tasa absoluta de quiebre no.
+- La demanda es la **observada** por la empresa real, que pudo tener quiebres no registrados: es una cota inferior de la demanda verdadera y las ventas perdidas simuladas están subestimadas para todas las políticas por igual. La comparación entre políticas es válida; una tasa absoluta de quiebre no.
 - No hay stock, plazos ni costos reales: el stock inicial y el plazo son supuestos, y los montos se valoran a precio de venta mediano, así que no son capital real.
 - No hay responsable de compras que revise las recomendaciones, ni lo que hizo realmente la empresa: la línea base es una política típica de PYME, no la práctica de esta empresa.
 - El agente no modela estacionalidad y los datos la tienen fuerte (picos de septiembre a noviembre). Se reporta por mes en lugar de ocultarlo.
