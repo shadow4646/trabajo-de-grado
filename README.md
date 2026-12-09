@@ -2,16 +2,17 @@
 
 Proyecto de grado de Ingeniería Industrial. Este repositorio contiene solo el código y los agentes: workflows de n8n, los scripts que los generan, los subagentes de Claude Code y la investigación que los sustenta.
 
-## Estado del proyecto (noviembre de 2026)
+## Estado del proyecto (diciembre de 2026)
 
 | Fase | Estado |
 |---|---|
 | 1 a 3. Diagnóstico, planteamiento del problema y diseño de la arquitectura | Completadas |
-| 4. Desarrollo del prototipo | En curso: los dos agentes funcionan en n8n (Variante B) y el agente de inventarios está portado a Python (Variante A) |
-| 5. Integración y pruebas internas | Siguiente: portar el agente de proveedores a Python y probar un modelo local con Ollama |
-| 6 a 8. Validación con un caso de estudio, análisis e informe final | Programadas hasta el 16 de diciembre de 2026 |
+| 4. Desarrollo del prototipo | Completada: los dos agentes funcionan en n8n (Variante B) y el agente de inventarios también en Python (Variante A) |
+| 5. Integración y pruebas internas | Completada. Portar el agente de proveedores a Python y probar un modelo local con Ollama quedan como trabajo futuro |
+| 6. Validación | Completada con un piloto: el agente de inventarios con 24 meses de ventas reales de un conjunto de datos público y el de proveedores con dos productos reales y auditoría de cada precio. Ver `validacion/README.md` |
+| 7 y 8. Análisis e informe final | Completadas; entrega final del 6 al 13 de diciembre de 2026 |
 
-Todas las pruebas se han hecho con datos sintéticos y con búsquedas reales en la web pública; todavía no hay validación con datos de una empresa.
+La validación es un piloto con datos públicos, no un caso de una empresa: no hubo una organización que facilitara su kardex ni un responsable de compras que revisara las recomendaciones. Los resultados, incluidos los criterios que no se cumplieron, están en `validacion/README.md`.
 
 ## Cómo correr las pruebas
 
@@ -22,15 +23,17 @@ node n8n_agentes/inventarios_js/test_motor.js     # fórmulas del motor de inven
 node n8n_agentes/inventarios_js/test_local.js     # agente de inventarios de punta a punta con los datos de ejemplo
 node n8n_agentes/busqueda_js/test_logica.js       # relevancia del producto y detección de moneda
 node n8n_agentes/busqueda_js/test_seguridad.js    # filtro SSRF (casos fijos y 207 360 variantes) y HTML hostil
-cd variante_python && python -m unittest discover -s pruebas -p "test_*.py" -t .   # 58 pruebas de la Variante A
+node n8n_agentes/busqueda_js/test_unidades.js     # conversión de precios por resma, caja o rollo
+cd variante_python && python -m unittest discover -s pruebas -p "test_*.py" -t .   # 59 pruebas de la Variante A
 ```
 
-Resultado de la última corrida (16 de noviembre de 2026): 0 fallos en las cuatro pruebas de JavaScript, ninguna variante peligrosa aceptada por el filtro SSRF y 58 de 58 pruebas de Python correctas, incluida la equivalencia exacta con el motor de JavaScript en 7 casos.
+Resultado de la última corrida (9 de diciembre de 2026): 0 fallos en las cinco pruebas de JavaScript, ninguna variante peligrosa aceptada por el filtro SSRF y 59 de 59 pruebas de Python correctas, incluida la equivalencia exacta con el motor de JavaScript en 7 casos.
 
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
+| `validacion/` | Piloto de validación: preparación del conjunto de datos público, simulador de la política de inventario, análisis y auditoría del agente de proveedores. Ver `validacion/README.md`. |
 | `variante_python/` | Variante A: el agente de inventarios portado a Python, sin n8n, con pruebas de equivalencia contra el prototipo. Ver `variante_python/README.md`. |
 | `n8n_agentes/build_agente_inventarios.py` | Genera el workflow "Agente Gestor de Inventarios". |
 | `n8n_agentes/inventarios_js/` | Código del agente de inventarios: lectura de datos de CSV, Excel, SQL o API, motor de cálculo, generador del informe y pruebas. Ver `GUIA_CONEXION.md`. |
@@ -76,7 +79,7 @@ Consulta de prueba: `http://127.0.0.1:8888/search?q=harina+de+trigo&format=json`
 
 ## Qué devuelve el agente de inventarios
 
-Se conecta a un sistema de inventario por CSV, Excel, SQL (PostgreSQL, MySQL o SQL Server) o API, analiza los movimientos del mes y entrega un informe con: qué surtir y cuánta cantidad (urgente o para el próximo ciclo), qué productos se quedaron en cero (desde cuándo y por cuánto tiempo), qué tanto se movió cada uno frente a los tres meses anteriores, qué no se ha movido o nunca se movió, qué está en sobrestock y los indicadores del mes (rotación, quiebre, capital inmovilizado, exactitud del pronóstico). Todo el cálculo es código determinista; Claude solo redacta un comentario corto y es opcional. También genera un CSV de pedido sugerido listo para Excel. Las cuatro fuentes se probaron con los mismos datos de ejemplo y dan el mismo resultado. Guía de conexión en `n8n_agentes/inventarios_js/GUIA_CONEXION.md`; todavía no se ha validado con datos reales de una empresa.
+Se conecta a un sistema de inventario por CSV, Excel, SQL (PostgreSQL, MySQL o SQL Server) o API, analiza los movimientos del mes y entrega un informe con: qué surtir y cuánta cantidad (urgente o para el próximo ciclo), qué productos se quedaron en cero (desde cuándo y por cuánto tiempo), qué tanto se movió cada uno frente a los tres meses anteriores, qué no se ha movido o nunca se movió, qué está en sobrestock y los indicadores del mes (rotación, quiebre, capital inmovilizado, exactitud del pronóstico). Todo el cálculo es código determinista; Claude solo redacta un comentario corto y es opcional. También genera un CSV de pedido sugerido listo para Excel. Las cuatro fuentes se probaron con los mismos datos de ejemplo y dan el mismo resultado. Guía de conexión en `n8n_agentes/inventarios_js/GUIA_CONEXION.md`; se validó con un piloto de datos públicos de ventas reales (`validacion/`), no con datos de una empresa.
 
 ## Qué devuelve el agente de proveedores
 
