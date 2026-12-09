@@ -39,3 +39,7 @@ validacion/proveedores/
 
 # Salida de la herramienta graphify (local)
 graphify-out/
+
+# Panel web: la clave local nunca se sube
+panel/.token
+panel/resultados/

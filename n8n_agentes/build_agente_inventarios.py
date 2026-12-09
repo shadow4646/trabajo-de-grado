@@ -27,6 +27,22 @@ PG_CRED = sys.argv[sys.argv.index("--pg-cred") + 1] if "--pg-cred" in sys.argv e
 API_BASE = sys.argv[sys.argv.index("--api-base") + 1] if "--api-base" in sys.argv else None  # solo para pruebas: URL base de inventarios_js/mock_api.js
 
 ANTHROPIC_CREDENTIAL = {"id": "TinZ1eTTiTSbGGTS", "name": "Anthropic account"}
+
+
+# Entrada del panel web (carpeta panel/ del repositorio): un webhook protegido con una credencial "Header Auth" de n8n
+# (encabezado X-Panel-Token). La credencial la crea panel/configurar_n8n.py; su valor nunca se guarda en este JSON.
+PANEL_CRED = {"id": "PanelWebToken001", "name": "Token del panel web"}
+
+
+def nodos_panel(ruta, x, y):
+    return [
+        {"parameters": {"httpMethod": "POST", "path": ruta, "authentication": "headerAuth", "responseMode": "lastNode",
+                        "responseData": "firstEntryJson", "options": {}},
+         "id": "panel-webhook", "name": "Panel web", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [x, y],
+         "webhookId": ruta, "credentials": {"httpHeaderAuth": PANEL_CRED}},
+        {"parameters": {"jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { chatInput: String(b.chatInput || '').slice(0, 2000), origen: 'panel' } }];"},
+         "id": "panel-entrada", "name": "Entrada del panel", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 220, y]},
+    ]
 CFG = "$('Configuracion').first().json.cfg"
 
 
@@ -150,12 +166,12 @@ nodos = [
     nodo_code("Armar informe", "30_armar.js", 2680, 80, "n-armar", LIB, INFORME),
     {"parameters": {"operation": "write", "fileName": "={{ $json.ruta }}", "dataPropertyName": "data", "options": {}}, "onError": "continueRegularOutput",
      "id": "n-guardar", "name": "Guardar archivos", "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "position": [2900, 80]},
-    {"parameters": {"jsCode": "return [{ json: { output: $('Armar informe').first().json.output } }];"},
+    {"parameters": {"jsCode": "const a = $('Armar informe').first().json;\nreturn [{ json: { output: a.output, panel: a.panel || null } }];"},
      "id": "n-respuesta", "name": "Respuesta al chat", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [3120, 80]},
-]
+] + nodos_panel("panel-inventarios", 0, 400)
 
 enlaces = [
-    ("Disparador mensual", "Configuracion"), ("Chat de inventario", "Configuracion"), ("Prueba manual", "Entrada de prueba"), ("Entrada de prueba", "Configuracion"),
+    ("Disparador mensual", "Configuracion"), ("Chat de inventario", "Configuracion"), ("Prueba manual", "Entrada de prueba"), ("Entrada de prueba", "Configuracion"), ("Panel web", "Entrada del panel"), ("Entrada del panel", "Configuracion"),
     ("Configuracion", "Elegir fuente"),
     ("Leer CSV de movimientos", "Extraer CSV de movimientos"), ("Extraer CSV de movimientos", "Leer CSV de productos"), ("Leer CSV de productos", "Extraer CSV de productos"), ("Extraer CSV de productos", "Calcular inventario"),
     ("Leer Excel de movimientos", "Extraer Excel de movimientos"), ("Extraer Excel de movimientos", "Leer Excel de productos"), ("Leer Excel de productos", "Extraer Excel de productos"), ("Extraer Excel de productos", "Calcular inventario"),

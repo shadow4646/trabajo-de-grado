@@ -330,7 +330,44 @@ const salidaChat = sinGuiones(C.join('\n')).replace(/\n{3,}/g, '\n\n');
 const binHtml = await this.helpers.prepareBinaryData(Buffer.from(html, 'utf8'), 'informe.html', 'text/html');
 const binMd = await this.helpers.prepareBinaryData(Buffer.from(mdArchivo, 'utf8'), 'informe.md', 'text/markdown');
 
+// Datos ordenados para el panel web (la respuesta del chat sigue siendo solo el texto de "output")
+const sinMd = (t) => sinGuiones(String(t || '')).replace(/\*\*/g, '').replace(/^\s*-\s+/, '').trim();
+const ofertaPanel = (o) => o && ({
+  proveedor: o.nombre, dominio: o.dominio, url: o.url, venta: o.venta, cantidad: cantidadTxt(o), precio: o.precio, moneda: o.moneda || null,
+  comparable: o.precio_base_destino ?? null, base: o.base || null, comparable_txt: comparableTxt(o), es_comparable: esComparable(o),
+});
+const panel = {
+  tipo: 'proveedores',
+  producto: plan.producto,
+  especificacion: plan.especificacion || null,
+  fecha: v.fecha,
+  modo: v.modo,
+  destino: destinoTxt,
+  moneda: mdest,
+  base: baseDom,
+  kraljic: plan.kraljic ? { cuadrante: plan.kraljic.cuadrante || null, razon: sinMd(plan.kraljic.razon) } : null,
+  resumen: lineasResumen.filter(Boolean).map(sinMd),
+  mas_barato: { detal: ofertaPanel(masBarata('detal')) || null, mayor: ofertaPanel(masBarata('mayor')) || null },
+  ofertas: [...ofertasV].sort(ordenOferta).map(ofertaPanel),
+  proveedores: fuentes.slice(0, 12).map((f) => ({
+    nombre: f.nombre, dominio: f.dominio, url: f.url, mejor: f.mejor, contacto: contactoDe(f),
+    finalista: !!f.cand, veredicto: f.cand ? f.cand.veredicto : '', tipo: f.cand ? f.cand.cal.tipo : '', cobertura: f.cand ? f.cand.cal.cobertura : '',
+  })),
+  recomendacion: v.sin_finalistas ? '' : sinGuiones(resumenNarr.replace(/^#+\s.*$/gm, '').replace(/\*\*/g, '')).trim(),
+  riesgos: (v.riesgos || []).map(sinMd),
+  cobertura: { consultas: v.consultas_ejecutadas ?? null, dominios_distintos: v.dominios_distintos ?? null, paginas_leidas_ok: v.estadisticas_lectura ? v.estadisticas_lectura.ok : null, finalistas: cands.length },
+  rfq: (() => {
+    const i = L.findIndex((l) => l.startsWith('## Borrador de solicitud de cotizacion'));
+    if (i < 0) return '';
+    const fin = L.findIndex((l, k) => k > i && /^## /.test(l));
+    return L.slice(i + 1, fin < 0 ? undefined : fin).join('\n').replace(/\*\*/g, '').trim();
+  })(),
+  costo_usd: Math.round(costo * 1000) / 1000,
+  llamadas_ia: llamadas.length,
+  archivos: { informe: `${base.split('\\').pop()}.html` },
+};
+
 return [
-  { json: { ruta: `${base}.html`, output: salidaChat, costo_estimado_usd: Math.round(costo * 1000) / 1000, llamadas }, binary: { data: binHtml } },
+  { json: { ruta: `${base}.html`, output: salidaChat, costo_estimado_usd: Math.round(costo * 1000) / 1000, llamadas, panel }, binary: { data: binHtml } },
   { json: { ruta: `${base}.md`, output: salidaChat }, binary: { data: binMd } },
 ];

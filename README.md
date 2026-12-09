@@ -14,6 +14,17 @@ Proyecto de grado de Ingeniería Industrial. Este repositorio contiene solo el c
 
 La validación es un piloto con datos públicos, no un caso de una empresa: no hubo una organización que facilitara su kardex ni un responsable de compras que revisara las recomendaciones. Los resultados, incluidos los criterios que no se cumplieron, están en `validacion/README.md`.
 
+## Panel web
+
+Interfaz para que un comprador use los dos agentes sin abrir n8n: analiza el inventario del mes, permite aprobar y descargar el pedido, pasa un producto al agente de proveedores con un clic y muestra el cuadro de precios, los proveedores y el borrador de cotización. Se conecta con n8n por dos entradas web protegidas con clave.
+
+```
+python panel/configurar_n8n.py --flujos   # una vez; luego reiniciar n8n
+python panel/servidor.py                  # http://127.0.0.1:8090
+```
+
+Detalle, seguridad y límites en `panel/README.md`.
+
 ## Cómo correr las pruebas
 
 No necesitan claves de API ni n8n. Con Node.js y Python 3 instalados:
@@ -24,6 +35,7 @@ node n8n_agentes/inventarios_js/test_local.js     # agente de inventarios de pun
 node n8n_agentes/busqueda_js/test_logica.js       # relevancia del producto y detección de moneda
 node n8n_agentes/busqueda_js/test_seguridad.js    # filtro SSRF (casos fijos y 207 360 variantes) y HTML hostil
 node n8n_agentes/busqueda_js/test_unidades.js     # conversión de precios por resma, caja o rollo
+python panel/test_servidor.py                      # 16 pruebas del servidor del panel
 cd variante_python && python -m unittest discover -s pruebas -p "test_*.py" -t .   # 59 pruebas de la Variante A
 ```
 
@@ -33,6 +45,7 @@ Resultado de la última corrida (9 de diciembre de 2026): 0 fallos en las cinco 
 
 | Ruta | Contenido |
 |---|---|
+| `panel/` | Panel web para la empresa: interfaz que ejecuta los dos agentes de n8n y muestra los resultados en tarjetas, tablas y gráficos. Ver `panel/README.md`. |
 | `validacion/` | Piloto de validación: preparación del conjunto de datos público, simulador de la política de inventario, análisis y auditoría del agente de proveedores. Ver `validacion/README.md`. |
 | `variante_python/` | Variante A: el agente de inventarios portado a Python, sin n8n, con pruebas de equivalencia contra el prototipo. Ver `variante_python/README.md`. |
 | `n8n_agentes/build_agente_inventarios.py` | Genera el workflow "Agente Gestor de Inventarios". |

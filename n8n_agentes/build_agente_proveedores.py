@@ -66,6 +66,22 @@ def nodo_claude(nombre, x, y, nid, lote=None):
     return nodo
 
 
+# Entrada del panel web (carpeta panel/ del repositorio): un webhook protegido con una credencial "Header Auth" de n8n
+# (encabezado X-Panel-Token). La credencial la crea panel/configurar_n8n.py; su valor nunca se guarda en este JSON.
+PANEL_CRED = {"id": "PanelWebToken001", "name": "Token del panel web"}
+
+
+def nodos_panel(ruta, x, y):
+    return [
+        {"parameters": {"httpMethod": "POST", "path": ruta, "authentication": "headerAuth", "responseMode": "lastNode",
+                        "responseData": "firstEntryJson", "options": {}},
+         "id": "panel-webhook", "name": "Panel web", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [x, y],
+         "webhookId": ruta, "credentials": {"httpHeaderAuth": PANEL_CRED}},
+        {"parameters": {"jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { chatInput: String(b.chatInput || '').slice(0, 2000), origen: 'panel' } }];"},
+         "id": "panel-entrada", "name": "Entrada del panel", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [x + 220, y]},
+    ]
+
+
 def enlace(origen, destino, indice_salida=0):
     return (origen, indice_salida, destino)
 
@@ -117,15 +133,17 @@ nodos = [
         "id": "n-guardar", "name": "Guardar archivos", "type": "n8n-nodes-base.readWriteFile", "typeVersion": 1, "position": [3080, 0],
     },
     {
-        "parameters": {"jsCode": "return [{ json: { output: $('Armar informe').first().json.output } }];"},
+        "parameters": {"jsCode": "const a = $('Armar informe').first().json;\nreturn [{ json: { output: a.output, panel: a.panel || null } }];"},
         "id": "n-respuesta", "name": "Respuesta al chat", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [3300, 0],
     },
-]
+] + nodos_panel("panel-proveedores", 0, 400)
 
 cadena = [
     ("Chat de busqueda", "Preparar solicitud"),
     ("Prueba manual", "Entrada de prueba"),
     ("Entrada de prueba", "Preparar solicitud"),
+    ("Panel web", "Entrada del panel"),
+    ("Entrada del panel", "Preparar solicitud"),
     ("Preparar solicitud", "Claude: interpretar"),
     ("Claude: interpretar", "Armar plan"),
     ("Armar plan", "Falta el producto"),
