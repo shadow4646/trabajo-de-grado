@@ -32,7 +32,8 @@ MAX_CUERPO = 16 * 1024
 TIEMPO = {"inventario": 300, "proveedores": 1200}
 TIPOS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".svg": "image/svg+xml", ".png": "image/png", ".md": "text/markdown; charset=utf-8", ".csv": "text/csv; charset=utf-8",
-         ".json": "application/json; charset=utf-8", ".ico": "image/x-icon"}
+         ".json": "application/json; charset=utf-8", ".ico": "image/x-icon",
+         ".woff2": "font/woff2"}
 NOMBRE_SEGURO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,150}\.(html|md|csv|json)$")
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -205,7 +206,7 @@ class Panel(BaseHTTPRequestHandler):
             return self.archivo(INFORMES / nombre, descarga="descargar=1" in consulta, csp=CSP_INFORME)
         if ruta in ("/", "/index.html"):
             return self.archivo(WEB / "index.html")
-        m = re.fullmatch(r"/([a-z0-9_-]+\.(css|js|svg|png|ico))", ruta)
+        m = re.fullmatch(r"/([a-z0-9_-]+\.(css|js|svg|png|ico|woff2))", ruta)
         if m and (WEB / m.group(1)).is_file():
             return self.archivo(WEB / m.group(1))
         return self.error(404, "No encontrado")

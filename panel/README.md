@@ -11,6 +11,11 @@ Pantalla para que un comprador use los dos agentes sin abrir n8n. Cada botón le
 
 No necesita instalar nada: el servidor usa solo la biblioteca estándar de Python y la página es HTML, CSS y JavaScript sin dependencias.
 
+Diseño: tema claro de alto contraste pensado para proyector, color de marca índigo separado de los colores de estado (rojo urgente,
+ámbar comprar, verde sano, fucsia revisar, azul en camino) e íconos propios en SVG. La tipografía es Figtree, incluida en
+`web/figtree.woff2` bajo la licencia SIL Open Font License (`web/OFL-figtree.txt`), así que la página no descarga nada de
+internet. La dirección de diseño está en `PRODUCT.md`.
+
 ## Cómo ponerlo en marcha
 
 Requisitos: n8n con los dos flujos de `n8n_agentes/`, Docker Desktop con SearXNG para la búsqueda de proveedores y Python 3.

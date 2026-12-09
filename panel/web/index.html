@@ -11,14 +11,14 @@
 <body>
   <aside class="lateral">
     <div class="marca">
-      <img src="icono.svg" alt="" width="34" height="34">
-      <div><strong>Compras e inventario</strong><span>Agentes de IA</span></div>
+      <img src="icono.svg" alt="" width="40" height="40">
+      <div><strong>Compras e inventario</strong><span>Agentes de IA sobre n8n</span></div>
     </div>
     <nav>
-      <a href="#inicio" data-vista="inicio"><span class="ico">&#9632;</span>Inicio</a>
-      <a href="#inventario" data-vista="inventario"><span class="ico">&#9638;</span>Inventario</a>
-      <a href="#proveedores" data-vista="proveedores"><span class="ico">&#9673;</span>Proveedores</a>
-      <a href="#historial" data-vista="historial"><span class="ico">&#9776;</span>Historial</a>
+      <a href="#inicio" data-vista="inicio"><span class="ico" data-ico="inicio"></span>Inicio</a>
+      <a href="#inventario" data-vista="inventario"><span class="ico" data-ico="inventario"></span>Inventario</a>
+      <a href="#proveedores" data-vista="proveedores"><span class="ico" data-ico="proveedores"></span>Proveedores</a>
+      <a href="#historial" data-vista="historial"><span class="ico" data-ico="historial"></span>Historial</a>
     </nav>
     <div class="estado-lateral" id="estado-lateral"></div>
   </aside>
@@ -31,21 +31,34 @@
 
     <!-- INICIO -->
     <section class="vista" id="vista-inicio">
-      <p class="intro">Este panel ejecuta los dos agentes del sistema a través de n8n: el de inventario analiza los movimientos del mes y
-        recomienda qué surtir, y el de proveedores busca y verifica precios en la web pública. Los cálculos los hace el código; el modelo
-        de lenguaje solo interpreta, extrae y redacta.</p>
-      <div class="tarjetas" id="estado-servicios"></div>
-      <div class="dos-col">
-        <div class="caja">
-          <h2>Acciones rápidas</h2>
-          <div class="acciones-rápidas">
-            <button class="btn grande" data-ir="inventario">Analizar el inventario del mes</button>
-            <button class="btn grande secundario" data-ir="proveedores">Buscar proveedores de un producto</button>
+      <div class="portada">
+        <div>
+          <h2>Qué comprar este mes y dónde conseguirlo más barato</h2>
+          <p>El agente de inventario lee los movimientos del mes y propone el pedido; el de proveedores busca y verifica precios en la
+            web pública. Los cálculos los hace el código; la IA solo interpreta, extrae y redacta.</p>
+          <div class="acciones">
+            <button class="btn grande claro" data-ir="inventario"><span data-ico="caja"></span>Analizar el inventario del mes</button>
+            <button class="btn grande borde" data-ir="proveedores"><span data-ico="buscar"></span>Buscar proveedores</button>
           </div>
         </div>
+        <div class="flujo" aria-label="Cómo funciona">
+          <div class="paso"><span class="num" data-ico="datos"></span><div><strong>Sus datos</strong><span>Kardex en CSV, Excel, SQL o la API del programa</span></div></div>
+          <div class="une"></div>
+          <div class="paso"><span class="num" data-ico="engranaje"></span><div><strong>Dos agentes en n8n</strong><span>Reglas de inventario y búsqueda verificada</span></div></div>
+          <div class="une"></div>
+          <div class="paso"><span class="num" data-ico="verificado"></span><div><strong>Decisión lista</strong><span>Pedido aprobado y solicitud de cotización</span></div></div>
+        </div>
+      </div>
+      <h2 class="seccion-titulo">Estado del sistema</h2>
+      <div class="tarjetas servicios" id="estado-servicios"></div>
+      <div class="dos-col">
         <div class="caja">
-          <h2>Último análisis de inventario</h2>
+          <div class="titulo-caja"><h2><span data-ico="caja"></span>Último análisis de inventario</h2></div>
           <div id="inicio-ultimo"><p class="tenue">Todavía no hay análisis guardados.</p></div>
+        </div>
+        <div class="caja">
+          <div class="titulo-caja"><h2><span data-ico="etiqueta"></span>Última búsqueda de proveedores</h2></div>
+          <div id="inicio-prov"><p class="tenue">Todavía no hay búsquedas guardadas.</p></div>
         </div>
       </div>
     </section>
@@ -54,8 +67,8 @@
     <section class="vista" id="vista-inventario" hidden>
       <div class="caja controles">
         <label>Mes a analizar <input type="month" id="inv-mes"></label>
-        <button class="btn" id="inv-correr">Analizar inventario</button>
-        <span class="tenue" id="inv-info"></span>
+        <button class="btn" id="inv-correr"><span data-ico="rayo"></span>Analizar inventario</button>
+        <div class="datos" id="inv-info"></div>
       </div>
       <div id="inv-progreso"></div>
       <div id="inv-resultado"></div>
@@ -70,7 +83,7 @@
           <input id="prov-espec" maxlength="150" placeholder="Ej.: original, con registro INVIMA, marca exacta"></div>
         <div class="campo"><label for="prov-pedido">Cantidad por pedido</label><input id="prov-pedido" maxlength="60" placeholder="Ej.: 20 cajas"></div>
         <div class="campo"><label for="prov-anual">Cantidad al año</label><input id="prov-anual" maxlength="60" placeholder="Ej.: 240 cajas"></div>
-        <div class="campo"><label for="prov-ciudad">Ciudad de entrega</label><input id="prov-ciudad" maxlength="60" value="Bogota"></div>
+        <div class="campo"><label for="prov-ciudad">Ciudad de entrega</label><input id="prov-ciudad" maxlength="60" value="Bogotá"></div>
         <div class="campo"><label for="prov-venta">Tipo de compra</label>
           <select id="prov-venta"><option value="">Detal y por mayor</option><option value="mayor">Al por mayor</option><option value="detal">Al detal</option></select></div>
         <div class="campo"><label>Búsqueda</label>
@@ -78,7 +91,7 @@
             <button type="button" data-modo="rapida" class="activo">Rápida (1 a 2 min)</button>
             <button type="button" data-modo="profunda">Profunda (2 a 4 min)</button>
           </div></div>
-        <div class="campo boton"><button class="btn" id="prov-correr" type="submit">Buscar proveedores</button></div>
+        <div class="campo boton"><button class="btn" id="prov-correr" type="submit"><span data-ico="buscar"></span>Buscar proveedores</button></div>
       </form>
       <div id="prov-progreso"></div>
       <div id="prov-resultado"></div>
@@ -87,8 +100,8 @@
     <!-- HISTORIAL -->
     <section class="vista" id="vista-historial" hidden>
       <div class="dos-col">
-        <div class="caja"><h2>Análisis guardados en el panel</h2><div id="hist-resultados"></div></div>
-        <div class="caja"><h2>Informes generados por los agentes</h2><div id="hist-informes"></div></div>
+        <div class="caja"><div class="titulo-caja"><h2><span data-ico="historial"></span>Análisis guardados en el panel</h2></div><div id="hist-resultados"></div></div>
+        <div class="caja"><div class="titulo-caja"><h2><span data-ico="documento"></span>Informes generados por los agentes</h2></div><div id="hist-informes"></div></div>
       </div>
     </section>
   </main>
