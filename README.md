@@ -25,6 +25,10 @@ python panel/servidor.py                  # http://127.0.0.1:8090
 
 Detalle, seguridad y límites en `panel/README.md`.
 
+## Informes generados por los agentes
+
+La carpeta `evidencias/` reúne los informes reales que produjeron los agentes en la validación (3 y 4 de diciembre), en el panel web (9 y 10 de diciembre) y en las pruebas con productos de otros sectores (arroz, ladrillo y una moto, 10 de diciembre), con capturas del proceso y del resultado. Es una versión pública: se omitieron los correos, teléfonos y enlaces de WhatsApp que traen las páginas consultadas. Índice en `evidencias/README.md`.
+
 ## Cómo correr las pruebas
 
 No necesitan claves de API ni n8n. Con Node.js y Python 3 instalados:
@@ -45,6 +49,7 @@ Resultado de la última corrida (9 de diciembre de 2026): 0 fallos en las cinco 
 
 | Ruta | Contenido |
 |---|---|
+| `evidencias/` | Informes reales de los agentes (versión pública, sin datos de contacto) y capturas del panel web y de n8n. Ver `evidencias/README.md`. |
 | `panel/` | Panel web para la empresa: interfaz que ejecuta los dos agentes de n8n y muestra los resultados en tarjetas, tablas y gráficos. Ver `panel/README.md`. |
 | `validacion/` | Piloto de validación: preparación del conjunto de datos público, simulador de la política de inventario, análisis y auditoría del agente de proveedores. Ver `validacion/README.md`. |
 | `variante_python/` | Variante A: el agente de inventarios portado a Python, sin n8n, con pruebas de equivalencia contra el prototipo. Ver `variante_python/README.md`. |
