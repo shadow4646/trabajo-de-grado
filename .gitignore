@@ -1,6 +1,8 @@
 # Entregas y documentacion academica: NO se suben (solo codigo y agentes)
 *.docx
 *.pdf
+# excepcion: los informes de los agentes en evidencias/ (version publica, sin contactos) si se publican en PDF
+!evidencias/**/*.pdf
 /generate_*.py
 /CLAUDE.md
 

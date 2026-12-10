@@ -1,8 +1,8 @@
 # Evidencias: informes generados por los agentes
 
 Esta carpeta reúne los informes que produjeron los dos agentes en las corridas reales que se reportan en el trabajo de grado
-(Resultados 5, 6 y 7), con las capturas del panel web y del editor de n8n. Cada informe está en dos formatos: `.md` (texto) y
-`.html` (para abrir en el navegador).
+(Resultados 5, 6 y 7), con las capturas del panel web y del editor de n8n. Cada informe está en tres formatos: `.pdf` (para leer o
+imprimir; GitHub lo muestra directamente), `.html` (para abrir en el navegador) y `.md` (texto).
 
 **Versión pública.** Los informes originales incluyen los datos de contacto que publican las páginas consultadas, y algunos son
 correos y celulares de personas. Aquí se reemplazaron los correos, los teléfonos, los enlaces de WhatsApp y la columna
