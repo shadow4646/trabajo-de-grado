@@ -97,7 +97,12 @@ async function api(ruta, cuerpo) {
 function tarjeta(etq, valor, nota, color, icono, destacada = false) {
   return h('div', { class: 'tarjeta' + (color ? ' ' + color : '') + (destacada ? ' destacada' : '') },
     h('div', { class: 'cabeza' }, h('span', { class: 'chip' }, ico(icono || 'objetivo')), h('div', { class: 'etq' }, etq)),
-    h('div', { class: 'valor' }, valor), nota ? h('div', { class: 'nota' }, nota) : null);
+    h('div', { class: 'valor' }, conUnidad(valor)), nota ? h('div', { class: 'nota' }, nota) : null);
+}
+// "798 COP/unidad" -> la cifra grande y la unidad mas pequena, para que la unidad no se parta a mitad de palabra en tarjetas angostas
+function conUnidad(valor) {
+  const m = typeof valor === 'string' ? valor.match(/^([0-9][0-9.,]*)\s+(\S.*)$/) : null;
+  return m ? [m[1], ' ', h('span', { class: 'unidad' }, m[2])] : valor;
 }
 const vacio = (texto, icono = 'documento') => h('div', { class: 'vacio' }, ico(icono), texto);
 const notaIa = (texto) => h('div', { class: 'nota-ia' }, ico('chispa'), h('span', null, texto));
